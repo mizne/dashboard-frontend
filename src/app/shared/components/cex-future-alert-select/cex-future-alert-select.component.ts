@@ -4,6 +4,7 @@ import {
   forwardRef,
   OnDestroy,
   OnInit,
+  Input
 } from '@angular/core';
 import { ControlValueAccessor, FormBuilder, FormControl, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { debounceTime, merge, Subject, Subscription } from 'rxjs';
@@ -29,6 +30,8 @@ export class CexFutureAlertSelectComponent implements ControlValueAccessor, OnDe
   private onChange: Function | null = null;
 
   selectedSymbol = '';
+
+  @Input() markSymbols: string[] = []
 
   panels: Array<{
     type: CexFutureAlertTypes,

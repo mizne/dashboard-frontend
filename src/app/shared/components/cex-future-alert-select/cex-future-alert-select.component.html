@@ -60,6 +60,14 @@
                 nz-icon
                 nzType="check-circle"
               ></span>
+
+              <span
+                *ngIf="markSymbols.indexOf(item.symbol) >= 0"
+                nz-icon
+                nzType="book"
+                nzTheme="outline"
+                [title]="'已收藏'"
+              ></span>
               <span>{{ item.symbol }}</span>
             </nz-tag>
           </p>
