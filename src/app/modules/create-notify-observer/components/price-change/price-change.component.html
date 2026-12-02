@@ -140,5 +140,21 @@
         ></app-multi-input>
       </nz-form-control>
     </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label
+        [nzSm]="6"
+        [nzXs]="24"
+        nzTooltipTitle="价格类型为 中长期均线乖离率大于/小于 时必填"
+      >
+        <span>中长期均线乖离率大于/小于的数值</span>
+      </nz-form-label>
+      <nz-form-control>
+        <nz-input-number
+          formControlName="mediumToLongTermEmaDivergenceRateToValue"
+          [nzStep]="0.1"
+        ></nz-input-number>
+      </nz-form-control>
+    </nz-form-item>
   </form>
 </div>

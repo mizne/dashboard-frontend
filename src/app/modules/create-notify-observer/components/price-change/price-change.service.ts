@@ -26,7 +26,8 @@ export class PriceChangeService implements NotifyObserverTypeServiceInterface {
       (
         (Array.isArray(obj.priceChangeToValue) && obj.priceChangeToValue.length > 0) ||
         (Array.isArray(obj.priceChangeInDays) && obj.priceChangeInDays.length > 0) ||
-        (Array.isArray(obj.priceChangePercentValue) && obj.priceChangePercentValue.length > 0 && Array.isArray(obj.priceChangePercentInDays) && obj.priceChangePercentInDays.length > 0)
+        (Array.isArray(obj.priceChangePercentValue) && obj.priceChangePercentValue.length > 0 && Array.isArray(obj.priceChangePercentInDays) && obj.priceChangePercentInDays.length > 0) ||
+        (typeof obj.mediumToLongTermEmaDivergenceRateToValue === 'number')
       )) {
       return { code: 0 }
     }
@@ -44,6 +45,7 @@ export class PriceChangeService implements NotifyObserverTypeServiceInterface {
       priceChangeInDays: obj.priceChangeInDays,
       priceChangePercentInDays: obj.priceChangePercentInDays,
       priceChangePercentValue: obj.priceChangePercentValue,
+      mediumToLongTermEmaDivergenceRateToValue: obj.mediumToLongTermEmaDivergenceRateToValue,
     }
   }
 
@@ -71,6 +73,10 @@ export class PriceChangeService implements NotifyObserverTypeServiceInterface {
       return `${this.resolveSymbolDesc(item)} ${item.priceChangePercentInDays.join(', ')}天内 ${item.priceChangeType} ${item.priceChangePercentValue.join(', ')}`
     }
 
+    if (typeof item.mediumToLongTermEmaDivergenceRateToValue === 'number') {
+      return `${this.resolveSymbolDesc(item)} ${item.priceChangeType} ${item.mediumToLongTermEmaDivergenceRateToValue}`
+    }
+
     return `${this.resolveSymbolDesc(item)} ${item.priceChangeType}`
   }
 
@@ -92,6 +98,7 @@ export class PriceChangeService implements NotifyObserverTypeServiceInterface {
       priceChangeInDays: [obj.priceChangeInDays],
       priceChangePercentValue: [obj.priceChangePercentValue],
       priceChangePercentInDays: [obj.priceChangePercentInDays],
+      mediumToLongTermEmaDivergenceRateToValue: [obj.mediumToLongTermEmaDivergenceRateToValue],
     }
   }
 }

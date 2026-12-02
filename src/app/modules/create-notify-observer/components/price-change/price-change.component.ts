@@ -43,6 +43,7 @@ export class CreatePriceChangeComponent implements OnInit, FormItemInterface {
       this.data.get('priceChangeToValue')?.patchValue(null, { emitEvent: false })
       this.data.get('priceChangePercentValue')?.patchValue(null, { emitEvent: false })
       this.data.get('priceChangePercentInDays')?.patchValue(null, { emitEvent: false })
+      this.data.get('mediumToLongTermEmaDivergenceRateToValue')?.patchValue(null, { emitEvent: false })
     })
   }
 

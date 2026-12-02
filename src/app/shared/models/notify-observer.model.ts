@@ -216,6 +216,8 @@ export interface NotifyObserver {
   priceChangeInDays?: number | number[];
   priceChangePercentValue?: number[];
   priceChangePercentInDays?: number[];
+  // priceChangeType 为 中长期均线乖离率大于/小于 时必填
+  mediumToLongTermEmaDivergenceRateToValue?: number; // 中长期均线乖离率大于/小于 的价格数值
 
   readonly createdAt: number;
   readonly createdAtStr: string;
